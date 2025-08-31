@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join as Freelancer - Create Your Account</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Company</div>
+            <ul class="nav-links">
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Resources</a></li>
+            </ul>
+            <div class="search-login">
+                <div class="search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="signup-container" id="signup-card">
+            <div class="signup-card">
+                <div class="user-type-badge freelancer">
+                    <i class="fas fa-briefcase"></i> Freelancer Account
+                </div>
+                <h2>Start Your Freelance Journey</h2>
+                <p>Join thousands of talented freelancers and showcase your skills to clients worldwide</p>
+                
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <span class="password-toggle"><i class="far fa-eye"></i></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills">Primary Skills</label>
+                        <select id="skills" name="skills" required>
+                            <option value="" disabled selected>Select your main skill</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="mobile-development">Mobile Development</option>
+                            <option value="graphic-design">Graphic Design</option>
+                            <option value="ui-ux-design">UI/UX Design</option>
+                            <option value="content-writing">Content Writing</option>
+                            <option value="digital-marketing">Digital Marketing</option>
+                            <option value="data-analysis">Data Analysis</option>
+                            <option value="video-editing">Video Editing</option>
+                            <option value="translation">Translation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Experience Level</label>
+                        <select id="experience" name="experience" required>
+                            <option value="" disabled selected>Select your experience level</option>
+                            <option value="beginner">Beginner (0-1 years)</option>
+                            <option value="intermediate">Intermediate (2-4 years)</option>
+                            <option value="expert">Expert (5+ years)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hourly-rate">Desired Hourly Rate (USD)</label>
+                        <input type="number" id="hourly-rate" name="hourly-rate" min="5" max="500" placeholder="e.g., 25">
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Send me tips and opportunities via email</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Create Freelancer Account</button>
+                </form>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="social-signup">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i> Sign up with Google
+                    </button>
+                    <button class="social-btn linkedin">
+                        <i class="fab fa-linkedin-in"></i> Sign up with LinkedIn
+                    </button>
+                </div>
+                
+                <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+                <p class="user-type-link">Want to hire freelancers? <a href="client-signup.html">Join as Client</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Job Search Platform. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .user-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .user-type-badge.freelancer {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            color: white;
+        }
+        
+        .user-type-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .user-type-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .user-type-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

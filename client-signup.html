@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join as Client - Create Your Account</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Company</div>
+            <ul class="nav-links">
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Resources</a></li>
+            </ul>
+            <div class="search-login">
+                <div class="search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="login.html" class="login-btn">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="signup-container" id="signup-card">
+            <div class="signup-card">
+                <div class="user-type-badge client">
+                    <i class="fas fa-building"></i> Client Account
+                </div>
+                <h2>Find Perfect Freelancers</h2>
+                <p>Connect with talented professionals and get your projects done efficiently</p>
+                
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                        <span class="password-toggle"><i class="far fa-eye"></i></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company" placeholder="Optional">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="industry">Industry</label>
+                        <select id="industry" name="industry" required>
+                            <option value="" disabled selected>Select your industry</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="education">Education</option>
+                            <option value="retail">Retail</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="real-estate">Real Estate</option>
+                            <option value="marketing">Marketing & Advertising</option>
+                            <option value="consulting">Consulting</option>
+                            <option value="non-profit">Non-Profit</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company-size">Company Size</label>
+                        <select id="company-size" name="company-size" required>
+                            <option value="" disabled selected>Select company size</option>
+                            <option value="solo">Just me</option>
+                            <option value="small">2-10 employees</option>
+                            <option value="medium">11-50 employees</option>
+                            <option value="large">51-200 employees</option>
+                            <option value="enterprise">200+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="project-type">What type of work do you need help with?</label>
+                        <select id="project-type" name="project-type" required>
+                            <option value="" disabled selected>Select project type</option>
+                            <option value="web-development">Web Development</option>
+                            <option value="mobile-app">Mobile App Development</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="content">Content & Writing</option>
+                            <option value="marketing">Digital Marketing</option>
+                            <option value="data">Data & Analytics</option>
+                            <option value="admin">Administrative Support</option>
+                            <option value="multiple">Multiple Types</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Monthly Budget Range (USD)</label>
+                        <select id="budget" name="budget" required>
+                            <option value="" disabled selected>Select budget range</option>
+                            <option value="under-500">Under $500</option>
+                            <option value="500-1000">$500 - $1,000</option>
+                            <option value="1000-2500">$1,000 - $2,500</option>
+                            <option value="2500-5000">$2,500 - $5,000</option>
+                            <option value="5000-10000">$5,000 - $10,000</option>
+                            <option value="over-10000">$10,000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Send me freelancer recommendations and platform updates</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Create Client Account</button>
+                </form>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="social-signup">
+                    <button class="social-btn google">
+                        <i class="fab fa-google"></i> Sign up with Google
+                    </button>
+                    <button class="social-btn linkedin">
+                        <i class="fab fa-linkedin-in"></i> Sign up with LinkedIn
+                    </button>
+                </div>
+                
+                <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+                <p class="user-type-link">Want to offer services? <a href="freelancer-signup.html">Join as Freelancer</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Job Search Platform. All rights reserved.</p>
+    </footer>
+
+    <style>
+        .user-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .user-type-badge.client {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            color: white;
+        }
+        
+        .user-type-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        .user-type-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .user-type-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+    <script src="script.js"></script>
+</body>
+</html>

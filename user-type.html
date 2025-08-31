@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Account Type</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .user-type-container {
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+
+        .user-type-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transform-style: preserve-3d;
+            transform: rotateX(5deg) rotateY(0deg);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: cardEntrance 1.2s ease-out forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .user-type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(30deg);
+            pointer-events: none;
+            animation: glassShimmer 8s infinite linear;
+        }
+
+        .user-type-card:hover {
+            transform: rotateX(0deg) rotateY(0deg) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .card-header h1 {
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .user-type-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-type-option {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-type-option:hover {
+            transform: translateY(-5px);
+            border-color: #4CAF50;
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .user-type-option.selected {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.15);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .freelancer-icon {
+            color: #FF6B6B;
+        }
+
+        .client-icon {
+            color: #4ECDC4;
+        }
+
+        .option-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .continue-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: rotateX(15deg) rotateY(10deg) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateX(5deg) rotateY(0deg) translateY(0);
+            }
+        }
+
+        @keyframes glassShimmer {
+            0% {
+                transform: rotate(30deg) translateX(-30%);
+            }
+            50% {
+                transform: rotate(30deg) translateX(30%);
+            }
+            100% {
+                transform: rotate(30deg) translateX(130%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .user-type-options {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .user-type-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .card-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Home</a>
+    
+    <div class="user-type-container">
+        <div class="user-type-card">
+            <div class="card-header">
+                <h1>Choose Your Path</h1>
+                <p>Select how you'd like to join our platform</p>
+            </div>
+            
+            <div class="user-type-options">
+                <div class="user-type-option" data-type="freelancer">
+                    <span class="option-icon freelancer-icon">💼</span>
+                    <h3 class="option-title">Join as Freelancer</h3>
+                    <p class="option-description">Offer your skills and services to clients worldwide. Build your portfolio and grow your business.</p>
+                </div>
+                
+                <div class="user-type-option" data-type="client">
+                    <span class="option-icon client-icon">🎯</span>
+                    <h3 class="option-title">Join as Client</h3>
+                    <p class="option-description">Find talented freelancers for your projects. Get quality work done efficiently and affordably.</p>
+                </div>
+            </div>
+            
+            <button class="continue-btn" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        const options = document.querySelectorAll('.user-type-option');
+        const continueBtn = document.getElementById('continueBtn');
+        let selectedType = null;
+
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Add selected class to clicked option
+                option.classList.add('selected');
+                
+                // Store selected type
+                selectedType = option.dataset.type;
+                
+                // Enable continue button
+                continueBtn.classList.add('active');
+            });
+        });
+
+        continueBtn.addEventListener('click', () => {
+            if (selectedType) {
+                // Redirect to appropriate signup page based on selection
+                if (selectedType === 'freelancer') {
+                    window.location.href = 'freelancer-signup.html'; // Redirect to freelancer signup
+                } else {
+                    window.location.href = 'client-signup.html'; // Redirect to client signup
+                }
+            }
+        });
+    </script>
+</body>
+</html>
